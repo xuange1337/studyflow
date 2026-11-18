@@ -1,0 +1,86 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "ollama/qwen3:4b",
+  "small_model": "ollama/qwen2.5-coder:1.5b",
+  "provider": {
+    "ollama": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Ollama (локально)",
+      "options": {
+        "baseURL": "http://127.0.0.1:11434/v1"
+      },
+      "models": {
+        "qwen3:4b": {
+          "name": "Qwen3 4B",
+          "tool_call": true,
+          "modalities": { "input": ["text"], "output": ["text"] },
+          "limit": {
+            "context": 8192,
+            "output": 2048
+          }
+        },
+        "qwen2.5-coder:1.5b": {
+          "name": "Qwen2.5-Coder 1.5B",
+          "tool_call": false,
+          "modalities": { "input": ["text"], "output": ["text"] },
+          "limit": {
+            "context": 8192,
+            "output": 1024
+          }
+        }
+      }
+    }
+  },
+  "instructions": [
+    "docs/development-standards.md",
+    ".continue/rules/python-style.md"
+  ],
+  "permission": {
+    "edit": "ask",
+    "read": {
+      "*": "allow",
+      ".env": "deny",
+      ".env.*": "deny",
+      ".env.example": "allow",
+      "**/.env": "deny",
+      "**/.env.*": "deny",
+      "**/.env.example": "allow"
+    },
+    "bash": {
+      "*": "ask",
+      "git status*": "allow",
+      "git diff*": "allow",
+      "git log*": "allow",
+      "pytest": "allow",
+      "pytest -q": "allow",
+      "ruff check .": "allow",
+      "ruff format --check .": "allow",
+      "uv run --locked pytest -q": "allow",
+      "uv run --locked ruff check .": "allow",
+      "uv run --locked ruff format --check .": "allow",
+      "npm test": "allow",
+      "npm --prefix frontend test": "allow",
+      "rm -rf*": "deny",
+      "Remove-Item *-Recurse*": "deny",
+      "rmdir /s*": "deny"
+    },
+    "external_directory": "deny",
+    "webfetch": "ask"
+  },
+  "formatter": true,
+  "lsp": true,
+  "agent": {
+    "plan": {
+      "temperature": 0.1
+    },
+    "build": {
+      "temperature": 0.2
+    }
+  },
+  "command": {
+    "test": {
+      "description": "Запустить тесты и разобрать сбои",
+      "template": "Результат тестов:\n!`uv run --locked pytest -q`\nУкажи число прошедших тестов. При сбое объясни причину и предложи минимальный патч. Дождись согласия перед изменениями."
+    }
+  }
+}
