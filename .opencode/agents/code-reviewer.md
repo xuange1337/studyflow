@@ -1,7 +1,7 @@
 ---
 description: Проверяет изменения на ошибки, проблемы безопасности и пропущенные тесты.
 mode: subagent
-model: ollama/qwen3:4b
+model: ollama/qwen3:1.7b
 temperature: 0.1
 permission:
   edit: deny
