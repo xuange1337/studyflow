@@ -1,0 +1,23 @@
+body {
+  margin: 0;
+  background: #f5f7fb;
+  color: #17243d;
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+main {
+  box-sizing: border-box;
+  max-width: 44rem;
+  margin: 12vh auto 0;
+  padding: 1.5rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  line-height: 1.2;
+}
+
+p {
+  color: #3d506b;
+}
