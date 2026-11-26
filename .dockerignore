@@ -1,0 +1,9 @@
+**
+!requirements.txt
+!backend/
+!backend/**
+**/__pycache__/
+**/*.py[cod]
+**/.env*
+**/*.db*
+**/*.sqlite*

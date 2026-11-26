@@ -1,0 +1,2 @@
+*.sh text eol=lf
+frontend/src/api/types.ts text eol=lf
