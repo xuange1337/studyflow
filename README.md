@@ -69,12 +69,12 @@ bash scripts/check.sh
 
 | ЛР | Материалы |
 |---|---|
-| 5. Агентная среда | [Отчёт](docs/lab5-report.md), [подготовка к защите](docs/lab5-defense.md) |
+| 5. Агентная среда | [Отчёт](docs/lab5-report.md) |
 | 6. Требования и прототип | [Отчёт](docs/lab6-report.md), [PRD](docs/PRD.md), [API](docs/API.md), [экраны](docs/SCREENS.md), [эксперимент](docs/experiment.md) |
 | 7. Реализация | [Отчёт](docs/reviews/lr7-report.md), [дизайн-система](docs/DESIGN.md), [приёмка и скриншоты](docs/reviews/lr7-manual.md) |
 | 8. Развёртывание | [Отчёт](docs/lab8-report.md), [CI](docs/CI.md), [сопровождение](docs/MAINTENANCE.md), [разбор инцидента](docs/incidents/INC-001.md) |
 
-[Журнал промптов](docs/prompts.md) · [Архитектура](docs/ARCHITECTURE.md) · [Вопросы к защите ЛР 6–8](docs/lab6-8-defense.md) · [История изменений](CHANGELOG.md)
+[Журнал промптов](docs/prompts.md) · [Архитектура](docs/ARCHITECTURE.md) · [История изменений](CHANGELOG.md)
 
 ## OpenCode и Continue
 
