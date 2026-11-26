@@ -1,0 +1,94 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+# GitLab использует те же команды в .gitlab-ci.yml.
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0
+        with:
+          version: "0.13.8"
+          enable-cache: true
+      - run: bash scripts/check.sh backend
+      - uses: actions/upload-artifact@v7
+        with:
+          name: api-contract-and-coverage
+          path: |
+            docs/openapi.json
+            .pytest_cache/coverage.xml
+          include-hidden-files: true
+          if-no-files-found: error
+
+  frontend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ">=22.22.2 <23"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: bash scripts/check.sh frontend
+
+  containers:
+    needs: [backend, frontend]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      COMPOSE_PROJECT_NAME: studyflow-ci
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Сборка и проверка контейнеров
+        run: |
+          secret=$(python -c 'import secrets; print(secrets.token_hex(32))')
+          echo "::add-mask::$secret"
+          printf 'SECRET_KEY=%s\n' "$secret" >> "$GITHUB_ENV"
+          export SECRET_KEY="$secret"
+          docker compose up --build --wait --wait-timeout 90
+          docker compose ps
+          curl --fail --silent --show-error --max-time 5 http://127.0.0.1:8080/ > /dev/null
+          bash scripts/smoke.sh http://127.0.0.1:8000 --crud
+          bash scripts/smoke.sh http://127.0.0.1:8080
+      - name: Архив образов
+        run: docker save studyflow-ci-api studyflow-ci-web | gzip -1 > studyflow-images.tar.gz
+      - uses: actions/upload-artifact@v7
+        with:
+          name: studyflow-images
+          path: studyflow-images.tar.gz
+          compression-level: 0
+          if-no-files-found: error
+      - name: Диагностика
+        if: failure()
+        run: |
+          if [[ -n "${SECRET_KEY:-}" ]]; then
+            docker compose ps -a
+            docker compose logs --tail=100
+          fi
+      - name: Остановка тестового стека
+        if: always()
+        run: |
+          if [[ -n "${SECRET_KEY:-}" ]]; then docker compose down --volumes; fi
