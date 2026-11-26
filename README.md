@@ -75,24 +75,3 @@ bash scripts/check.sh
 | 8. Развёртывание | [Отчёт](docs/lab8-report.md), [CI](docs/CI.md), [сопровождение](docs/MAINTENANCE.md), [разбор инцидента](docs/incidents/INC-001.md) |
 
 [Журнал промптов](docs/prompts.md) · [Архитектура](docs/ARCHITECTURE.md) · [История изменений](CHANGELOG.md)
-
-## OpenCode и Continue
-
-Для отдельной демонстрации ЛР № 5 установи [Ollama](https://ollama.com/download),
-запусти локальный сервер и загрузи `ollama pull qwen3:1.7b` и `ollama pull qwen2.5-coder:1.5b`.
-`opencode.json` настроен на `http://127.0.0.1:11434`. Для запуска самого трекера модели не нужны.
-
-В VS Code открой корень проекта, установи `sst-dev.opencode` и `Continue.continue`.
-Перенеси [.continue/config.yaml](.continue/config.yaml) в пользовательский конфиг
-`~/.continue/config.yaml` при чистой установке или добавь записи в раздел `models`.
-Правило для общего `AGENTS.md` уже есть в `.continue/rules/`.
-
-`opencode debug config`, `opencode debug agents` и `opencode models` показывают настройки.
-Списки команд и навыков в PowerShell:
-
-```powershell
-$location = '?location%5Bdirectory%5D=' + [uri]::EscapeDataString((Get-Location).Path)
-opencode api GET ("/api/location" + $location)
-opencode api GET ("/api/command" + $location)
-opencode api GET ("/api/skill" + $location)
-```
