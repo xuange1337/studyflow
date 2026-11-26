@@ -7,21 +7,23 @@
 | Задача | Команда |
 |---|---|
 | Установить зависимости Python | `uv sync --locked --python 3.12` |
-| Запустить бэкенд | `uv run --locked uvicorn backend.main:app --reload --port 8000` |
+| Запустить бэкенд | `uv run --locked uvicorn backend.main:app --reload --port 8000 --no-access-log` |
 | Установить зависимости фронтенда | `npm --prefix frontend ci` |
 | Запустить фронтенд | `npm --prefix frontend run dev` |
 | Собрать фронтенд | `npm --prefix frontend run build` |
 | Запустить тесты API | `uv run --locked pytest -q` |
 | Проверить Python | `uv run --locked ruff check .` и `uv run --locked ruff format --check .` |
-| Проверить типы фронтенда | `npm --prefix frontend test` |
+| Проверить типы фронтенда | `npm --prefix frontend run typecheck` |
+| Запустить тесты фронтенда | `npm --prefix frontend test` |
+| Полная проверка | `bash scripts/check.sh` |
 
 Перед коммитом запусти Ruff и pytest. При изменениях фронтенда проверь типы и сборку.
 
 ## Структура
 
-- `backend/main.py` собирает приложение FastAPI, `backend/config.py` хранит общие настройки.
+- `backend/main.py` собирает приложение FastAPI, `backend/settings.py` валидирует окружение.
 - `backend/api/` содержит маршруты, `backend/schemas/` предназначен для схем Pydantic.
-- `backend/models/`, `backend/repository/` и `backend/services/` зарезервированы для моделей, доступа к данным и прикладной логики.
+- `backend/models/`, `backend/repository/` и `backend/services/` содержат модели, SQL-запросы и транзакции.
 - `frontend/src/` содержит React-компоненты, страницы и клиент HTTP.
 - `tests/` содержит тесты Python. Требования и решения находятся в `docs/`.
 
