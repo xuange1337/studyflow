@@ -28,7 +28,7 @@ def register_handlers(app: FastAPI) -> None:
         error = exc.errors()[0]
         location = error["loc"][1:]
         field = ".".join(map(str, location))
-        if field and field.split(".")[0] not in {
+        if field not in {
             "title",
             "name",
             "course_id",

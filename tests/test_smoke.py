@@ -12,4 +12,7 @@ async def test_health_check() -> None:
         response = await client.get("/api/health")
 
     assert response.status_code == 200
-    assert response.json() == {"status": "ok"}
+    payload = response.json()
+    assert set(payload) == {"status", "version", "uptime_seconds", "timestamp"}
+    assert payload["status"] == "ok"
+    assert payload["uptime_seconds"] >= 0

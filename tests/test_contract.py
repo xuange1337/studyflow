@@ -50,6 +50,8 @@ async def test_valid_contract_operations(api):
     examples = SPEC["components"]["schemas"]
 
     validate_response(await api.get(health), health, "get", 200)
+    ready = f"{health}/ready"
+    validate_response(await api.get(ready), ready, "get", 200)
     validate_response(await api.get(courses), courses, "get", 200)
     created = await api.post(courses, json=examples["CourseInput"]["example"])
     validate_response(created, courses, "post", 201)

@@ -1,4 +1,4 @@
-from typing import Annotated, Literal
+from typing import Annotated
 
 from fastapi import APIRouter, Path, Query, Response
 
@@ -33,12 +33,6 @@ count_header = {
         "description": "Число совпадений до пагинации",
     }
 }
-
-
-@router.get("/health", summary="Проверка доступности сервиса")
-def health_check() -> dict[str, Literal["ok"]]:
-    """FR-001. Сообщает, что HTTP-сервис отвечает."""
-    return {"status": "ok"}
 
 
 @router.get("/courses", response_model=list[CourseView], summary="Список дисциплин")

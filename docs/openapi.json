@@ -7,8 +7,8 @@
   "paths": {
     "/api/health": {
       "get": {
-        "summary": "Проверка доступности сервиса",
-        "description": "FR-001. Сообщает, что HTTP-сервис отвечает.",
+        "summary": "Проверка живости процесса",
+        "description": "FR-001. Подтверждает, что процесс отвечает, без обращения к БД.",
         "operationId": "health_check_api_health_get",
         "responses": {
           "200": {
@@ -16,28 +16,32 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "additionalProperties": {
-                    "type": "string",
-                    "const": "ok"
-                  },
-                  "type": "object",
-                  "title": "Response Health Check Api Health Get"
+                  "$ref": "#/components/schemas/HealthView"
                 }
               }
             }
-          },
-          "422": {
-            "description": "Ошибка данных запроса",
+          }
+        }
+      }
+    },
+    "/api/health/ready": {
+      "get": {
+        "summary": "Проверка готовности сервиса",
+        "description": "FR-001. Проверяет соединение и доступность рабочих таблиц SQLite.",
+        "operationId": "readiness_check_api_health_ready_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/ReadyView"
                 }
               }
             }
           },
-          "500": {
-            "description": "Внутренняя ошибка сервиса",
+          "503": {
+            "description": "Хранилище недоступно",
             "content": {
               "application/json": {
                 "schema": {
@@ -787,6 +791,50 @@
           "code"
         ],
         "title": "ErrorResponse"
+      },
+      "HealthView": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "const": "ok",
+            "title": "Status"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          },
+          "uptime_seconds": {
+            "type": "number",
+            "title": "Uptime Seconds"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Timestamp"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "version",
+          "uptime_seconds",
+          "timestamp"
+        ],
+        "title": "HealthView"
+      },
+      "ReadyView": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "const": "ok",
+            "title": "Status"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "title": "ReadyView"
       },
       "SummaryView": {
         "properties": {
